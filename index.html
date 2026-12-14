@@ -627,14 +627,6 @@ html[data-mode=dark] body .tnode.pre{background:#141c36!important;border:1.5px d
 html[data-mode=dark] body svg.links .e{stroke:#3a4252!important}
 html[data-mode=dark] body svg.links .e.out,html[data-mode=dark] body svg.links .e.in{stroke:#6d8cff!important}
 html[data-mode=dark] body #ahn path{fill:#6d8cff!important}
-html[data-mode] body .lvltable{background:#1c2230!important;gap:1px!important;border-radius:16px!important;overflow:hidden!important;border:1px solid #1c2230!important}
-html[data-mode] body .lvlrow,html[data-mode] body .lvlcells{gap:1px!important;background:#1c2230!important}
-html[data-mode] body .lvl-label{border-radius:0!important;background:#2c4f73!important;color:#fff!important;border:0!important}
-html[data-mode] body .sem-all{background:rgba(255,255,255,.15)!important;color:#fff!important}
-html[data-mode] body .course{border-radius:0!important;background:#7c2b30!important;color:#fff!important;box-shadow:none!important}
-html[data-mode] body .course.done{background:#3f6b45!important}
-html[data-mode] body .key i.k-todo{background:#7c2b30!important;border-color:#7c2b30!important}
-html[data-mode] body .key i.k-done{background:#3f6b45!important;border-color:#3f6b45!important}
 
 /* ===== بطاقات الهيدر (معدل + ساعات + تقدّم) ===== */
 .hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;position:relative;z-index:2}
@@ -694,6 +686,29 @@ html[data-mode] body .lg-sel{background:#3b5bdb!important;border-color:#3b5bdb!i
 html[data-mode] body .lg-dep{background:#3a4252!important;border-color:#5a6478!important}
 html[data-mode] body .lg-pre{background:#141c36!important;border:1.5px dashed #6d8cff!important}
 .mode-tg{display:none!important}
+/* ===== جدول الساعات: زجاج مضيء ===== */
+html[data-mode] body .lvltable{background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;gap:10px!important}
+html[data-mode] body .lvlrow{background:none!important;gap:8px!important}
+html[data-mode] body .lvlcells{background:none!important;gap:8px!important;padding:4px 2px!important}
+html[data-mode] body .lvl-label{border:0!important;border-radius:16px!important}
+html[data-mode] body .course{border-radius:14px!important;box-shadow:none!important;width:84px!important;padding:10px 5px!important;gap:3px!important}
+html[data-mode] body .course b{font-size:.64rem!important}
+html[data-mode] body .course .cname{font-size:.58rem!important}
+html[data-mode] body .course .cname small{font-size:.55rem!important}
+html[data-mode] body .lvl-label{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.1)!important;color:#fff!important}
+html[data-mode] body .sem-all{background:color-mix(in srgb,var(--acc) 20%,transparent)!important;color:var(--acc)!important;border:0!important}
+html[data-mode] body .course{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015))!important;border:1px solid rgba(255,90,110,.35)!important;color:#e9ecf2!important}
+html[data-mode] body .course b{color:#ff8a98!important}
+html[data-mode] body .course .cname,html[data-mode] body .course .ccr{color:rgba(255,255,255,.7)!important}
+html[data-mode] body .course.done{background:linear-gradient(160deg,rgba(61,220,151,.25),rgba(61,220,151,.06))!important;border-color:#3ddc97!important;box-shadow:0 0 18px -6px #3ddc97,inset 0 0 12px -6px #3ddc97!important}
+html[data-mode] body .course.done b{color:#3ddc97!important}
+html[data-mode] body .course.done::after{display:grid!important;content:"✓"!important;top:5px!important;left:5px!important;right:auto!important;width:15px!important;height:15px!important;border-radius:50%;background:#3ddc97!important;color:#05070d!important;font-size:.55rem!important;place-items:center;box-shadow:0 0 8px #3ddc97!important}
+html[data-mode] body .course{padding-top:24px!important}
+html[data-mode] body .course.xempty{background:transparent!important;border:1.5px dashed rgba(255,255,255,.18)!important;color:#9aa3b5!important;padding-top:10px!important}
+html[data-mode] body .course.xfill{border-color:color-mix(in srgb,var(--acc) 50%,transparent)!important}
+html[data-mode] body .course.xfill.done{border-color:#3ddc97!important}
+html[data-mode] body .key i.k-todo{background:rgba(255,90,110,.12)!important;border:1.5px solid rgba(255,90,110,.6)!important}
+html[data-mode] body .key i.k-done{background:rgba(61,220,151,.25)!important;border:1.5px solid #3ddc97!important;box-shadow:0 0 8px #3ddc97}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <!-- Google Analytics -->
