@@ -709,6 +709,83 @@ html[data-mode] body .course.xfill{border-color:color-mix(in srgb,var(--acc) 50%
 html[data-mode] body .course.xfill.done{border-color:#3ddc97!important}
 html[data-mode] body .key i.k-todo{background:rgba(255,90,110,.12)!important;border:1.5px solid rgba(255,90,110,.6)!important}
 html[data-mode] body .key i.k-done{background:rgba(61,220,151,.25)!important;border:1.5px solid #3ddc97!important;box-shadow:0 0 8px #3ddc97}
+
+/* ===== الصفحة الرئيسية الجديدة ===== */
+.home-hero{padding-bottom:26px!important}
+.hh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.hh-brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1rem;text-decoration:none}
+.hh-brand img{width:34px;height:34px;border-radius:10px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.hh-live{display:inline-flex;align-items:center;gap:7px;font-size:.74rem;color:rgba(255,255,255,.6);padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.hh-live i{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 8px #3ddc97;animation:hhPulse 1.8s infinite}
+@keyframes hhPulse{50%{opacity:.35}}
+.hh-grid{display:grid;gap:18px;margin-top:22px;position:relative}
+.hh-text{position:relative}
+.hh-ghost{position:absolute;top:-34px;inset-inline:0;text-align:center;direction:ltr;font-weight:800;font-size:clamp(5rem,26vw,10rem);line-height:1;letter-spacing:-4px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none;transform:translate(var(--tx,0),var(--ty,0));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hh-title{position:relative;font-size:clamp(2rem,8vw,3.3rem)!important;font-weight:800!important;line-height:1.25!important;color:#fff;margin-top:34px}
+.hh-title .hl{background:linear-gradient(90deg,#e9b949,#ffd98a,#e9b949);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hhShine 6s linear infinite}
+@keyframes hhShine{to{background-position:-200% 0}}
+.hh-sub{position:relative;color:rgba(255,255,255,.72)!important;max-width:520px;margin-top:10px!important;line-height:1.9!important}
+.hh-count{display:inline-flex;flex-direction:column;align-items:center;margin-top:16px;padding:8px 16px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.hh-count small{font-size:.72rem;color:rgba(255,255,255,.6)}
+.hh-count b{font-family:var(--mono);font-size:1.7rem;color:#fff;line-height:1.1}
+.hh-list{display:flex;flex-direction:column;gap:12px;perspective:900px;transform:translate(var(--tx,0),var(--ty,0)) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hrow{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;text-decoration:none;color:#fff;overflow:hidden;isolation:isolate;
+  background:linear-gradient(270deg,color-mix(in srgb,var(--ic) 16%,transparent),rgba(255,255,255,.03) 55%,rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 30px -24px #000;opacity:0;transform:translateY(14px);animation:hrIn .6s var(--d) cubic-bezier(.2,.8,.2,1) forwards;transition:border-color .25s,box-shadow .25s,transform .25s}
+@keyframes hrIn{to{opacity:1;transform:none}}
+.hrow::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);background:linear-gradient(270deg,color-mix(in srgb,var(--ic) 22%,transparent),transparent);z-index:-1}
+.hrow:hover{border-color:color-mix(in srgb,var(--ic) 60%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--ic) 30%,transparent),0 18px 40px -20px var(--ic)}
+.hr-ic{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:var(--ic);background:#0b0e15;border:1px solid color-mix(in srgb,var(--ic) 30%,rgba(255,255,255,.08));box-shadow:0 0 18px -8px var(--ic)}
+.hr-ic svg{width:26px;height:26px;filter:drop-shadow(0 0 5px var(--ic))}
+.hr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hr-t b{font-size:1.05rem;font-weight:700}
+.hr-t small{font-family:var(--mono);font-size:.74rem;color:rgba(255,255,255,.5);direction:ltr;text-align:end;unicode-bidi:isolate}
+html[dir=rtl] .hr-t small{text-align:right}
+.hr-p{font-family:var(--mono);font-size:.85rem;color:rgba(255,255,255,.7)}
+.hh-orbs{position:absolute;inset:0;pointer-events:none;transform:translate(var(--tx,0),var(--ty,0));transition:transform .8s cubic-bezier(.2,.8,.2,1);display:none}
+.hh-how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hw{display:flex;flex-direction:column;gap:4px;padding:14px 12px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08)}
+.hw-n{font-family:var(--mono);font-size:.8rem;color:#e9b949}
+.hw b{font-size:.9rem}.hw small{font-size:.75rem;color:var(--muted)}
+@media(max-width:520px){.hh-how{grid-template-columns:1fr}}
+@media(min-width:900px){
+  .hh-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:48px;margin-top:40px}
+  .hh-title{margin-top:60px}
+  .home-hero{padding-bottom:56px!important}
+}
+/* ===== حركات اللابتوب والآيباد ===== */
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){
+  .hh-orbs{display:block}
+  .orb{position:absolute;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--ic);background:rgba(255,255,255,.03);border:1px solid color-mix(in srgb,var(--ic) 25%,transparent);opacity:.5;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ic) 50%,transparent));animation:orbFloat 9s ease-in-out infinite}
+  .orb svg{width:22px;height:22px}
+  .o0{top:14%;left:3%;animation-delay:-1s}.o1{top:76%;left:4%;animation-delay:-3s;width:38px;height:38px}
+  .o2{top:44%;left:2%;animation-delay:-5s;width:34px;height:34px;opacity:.35}.o3{top:86%;right:4%;animation-delay:-7s}.o4{top:46%;right:3%;animation-delay:-2s;width:36px;height:36px}
+  @keyframes orbFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(8deg)}}
+  html[data-mode=dark] .hero-glow{animation:glowDrift 14s ease-in-out infinite alternate}
+  @keyframes glowDrift{0%{transform:translateX(-62%) scale(1)}50%{transform:translateX(-40%) scale(1.15)}100%{transform:translateX(-55%) scale(.92)}}
+  .hero-art{transform:translate(var(--tx,0),var(--ty,0)) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .hero-ghost{translate:var(--tx,0) var(--ty,0);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+  /* ضوء الماوس */
+  .hrow::after,.mcard::after,.hcard::before,.hprog::after,.card::after,.feats li::after,.gstat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 60%)}
+  .card,.feats li,.gstat,.mcard,.hprog{position:relative}
+  .hrow:hover::after,.mcard:hover::after,.hcard:hover::before,.hprog:hover::after,.card:hover::after,.feats li:hover::after,.gstat:hover::after{opacity:1}
+  .hrow:hover{transform:translateX(-6px)}
+  html[dir=ltr] .hrow:hover{transform:translateX(6px)}
+  .hcard,.hprog,.gstat,.feats li,.mcard{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+  .hcard:hover,.gstat:hover,.mcard:hover{transform:translateY(-5px)}
+  .feats li:hover{transform:translateX(-4px)}
+  .course:hover{transform:translateY(-3px) scale(1.03)!important}
+  .tab{transition:background .25s,color .25s,transform .2s}.tab:hover:not(.on){color:#fff;transform:translateY(-1px)}
+  /* هالة تلحق الماوس بالخلفية */
+  body::before{content:"";position:fixed;left:var(--cx,-999px);top:var(--cy,-999px);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc,#e9b949) 10%,transparent),transparent 65%);pointer-events:none;z-index:-1;transition:left .25s ease-out,top .25s ease-out}
+  /* ظهور بالسكرول */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--rvd,0ms) cubic-bezier(.2,.8,.2,1),transform .7s var(--rvd,0ms) cubic-bezier(.2,.8,.2,1)}
+  .rv.rv-in{opacity:1;transform:none}
+  .hp-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:barShine 2.6s infinite}
+  @keyframes barShine{from{background-position:-60% 0}to{background-position:160% 0}}
+  .hh-count b{animation:hhPop 3s ease-in-out infinite}
+  @keyframes hhPop{50%{text-shadow:0 0 18px rgba(233,185,73,.6)}}
+}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <!-- Google Analytics -->
@@ -3498,17 +3575,18 @@ function renderHome(startTab){
   document.title=LANG==='en'?'Kfu Plan | KFU Study Plan & GPA Calculator':'خطتك في كفو | الخطة الدراسية وحساب المعدل - جامعة الملك فيصل KFU';
   applyTheme(null); app.dataset.page='home'; app.dataset.major=''; cur=null;
   app.innerHTML=`
-    <header class="hero"><div class="hero-glow"></div><div class="wrap">
+    <header class="hero home-hero"><div class="hero-glow"></div><div class="hh-orbs" aria-hidden="true">${MAJORS.map((x,i)=>`<span class="orb o${i}" style="--ic:${ACC_DARK[x.id]}">${iconSVG(x.id)}</span>`).join('')}</div><div class="wrap">
       ${langToggleHTML()}
-      <div class="hero-grid">
-        <div>
-          <div class="hero-in">
-            <div class="badge wordmark">كفو</div>
-            <div><h1>${titleHTML(t('خطتك في كفو'))}</h1><p>${t('تابع خطتك الشجرية واعرف كم ساعة باقي لك للتخرج - جامعة الملك فيصل')}</p></div>
-          </div>
-          <div class="pill"><i></i>${t('اختر تخصصك للبدء')}</div>
+      <div class="hh-top"><a class="hh-brand" href="#"><img src="icon-192.png" alt="" width="34" height="34"><span>${LANG==='en'?'Kfu Plan':'خطتك في كفو'}</span></a><span class="hh-live"><i></i>${LANG==='en'?'Engineering · KFU':'كلية الهندسة · KFU'}</span></div>
+      <div class="hh-grid">
+        <div class="hh-text">
+          <div class="hh-ghost" aria-hidden="true">KFU</div>
+          <h1 class="hh-title">${LANG==='en'?'Your study plan<br><span class="hl">made smarter</span>':'خطتك الدراسية<br><span class="hl">بشكل أذكى</span>'}</h1>
+          <p class="hh-sub">${LANG==='en'?'Track your courses, explore the prerequisite tree, and calculate your GPA — College of Engineering, King Faisal University.':'تابع موادك، شوف الخطة الشجرية، واحسب معدلك — كلية الهندسة، جامعة الملك فيصل.'}</p>
+          <div class="hh-count"><small>${LANG==='en'?'Majors':'تخصصات'}</small><b>${String(MAJORS.length).padStart(2,'0')}</b></div>
         </div>
-        <div class="hero-side"><div class="hero-ghost" aria-hidden="true">KFU</div><div class="hero-art"><div class="hero-icons">${MAJORS.map(x=>`<a class="hicon" href="#${x.id}" style="--ic:${ACC_DARK[x.id]}" aria-label="${esc(mTitle(x))}">${iconSVG(x.id)}</a>`).join('')}</div></div></div>
+        <div class="hh-list">${MAJORS.map((x,i)=>{const set=load(x),d=doneHours(x,set),pct=x.total?Math.round(d/x.total*100):0;
+          return `<a class="hrow" href="#${x.id}" style="--ic:${ACC_DARK[x.id]};--p:${pct}%;--d:${i*80}ms"><span class="hr-ic">${iconSVG(x.id)}</span><span class="hr-t"><b>${mTitle(x)}</b><small>${LANG==='en'?x.name:x.en.replace(' Engineering','')} · ${x.total} CR</small></span><span class="hr-p">${pct}%</span></a>`}).join('')}</div>
       </div>
     </div></header>
 
@@ -3521,8 +3599,11 @@ function renderHome(startTab){
 
     <div class="wrap main">
       <section class="panel" id="h-hours">
-        <p class="lead">${t('الخطة تبدأ كلها حمراء، وكل مادة تخلّصها تصير خضراء وتنقص ساعات التخرج المتبقية. اختر تخصصك:')}</p>
-        <div class="mgrid">${majorCards('hours')}</div>
+        <div class="card hh-how">
+          <div class="hw"><span class="hw-n">01</span><b>${LANG==='en'?'Pick your major':'اختر تخصصك'}</b><small>${LANG==='en'?'From the list above':'من القائمة فوق'}</small></div>
+          <div class="hw"><span class="hw-n">02</span><b>${LANG==='en'?'Tap finished courses':'اضغط المواد اللي خلّصتها'}</b><small>${LANG==='en'?'They glow green':'تتوهج أخضر'}</small></div>
+          <div class="hw"><span class="hw-n">03</span><b>${LANG==='en'?'See what is left':'اعرف كم باقي لك'}</b><small>${LANG==='en'?'Hours, tree & GPA':'ساعات، شجرة ومعدل'}</small></div>
+        </div>
       </section>
       <section class="panel" id="h-tree">
         <p class="lead">${t('شوف المواد اللي تفتحها كل مادة بالأسهم، وأي المواد متاحة لك الحين وأيها مقفلة. اختر تخصصك:')}</p>
@@ -3966,6 +4047,41 @@ function route(){
 }
 addEventListener('hashchange',route);
 route();
+
+/* --------- حركات الشاشات الكبيرة (لابتوب وآيباد) --------- */
+(function(){
+  const big=()=>matchMedia('(min-width:768px)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root=document.documentElement;
+  const SPOT='.hrow,.mcard,.hcard,.hprog,.card,.course,.tnode,.feats li,.fchip,.gstat';
+  /* ضوء يلحق الماوس فوق البطاقات */
+  addEventListener('pointermove',e=>{
+    if(!big())return;
+    root.style.setProperty('--cx',e.clientX+'px');root.style.setProperty('--cy',e.clientY+'px');
+    const el=e.target.closest&&e.target.closest(SPOT);
+    if(el){const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');}
+    /* ميلان خفيف للرسمة والقائمة */
+    const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+    document.querySelectorAll('.hero-art,.hh-list,.hh-ghost,.hero-ghost,.hh-orbs').forEach(n=>{
+      const k=n.classList.contains('hh-orbs')?-30:n.classList.contains('hh-ghost')||n.classList.contains('hero-ghost')?-16:n.classList.contains('hh-list')?4:10;
+      n.style.setProperty('--tx',(x*k).toFixed(1)+'px');n.style.setProperty('--ty',(y*k).toFixed(1)+'px');
+      if(n.classList.contains('hh-list')||n.classList.contains('hero-art')){n.style.setProperty('--rx',(-y*6).toFixed(2)+'deg');n.style.setProperty('--ry',(x*8).toFixed(2)+'deg');}
+    });
+  },{passive:true});
+  /* العناصر تطلع بحركة لما توصلها بالسكرول */
+  let io=null;
+  function reveal(){
+    if(!big()||!('IntersectionObserver' in window))return;
+    io=io||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('rv-in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('#app .panel.on .card,#app .mcard,#app .feats li,#app .lvlrow,#app .gstat,#app .hw,#app .site-foot .tg-row').forEach((el,i)=>{
+      if(el.classList.contains('rv'))return;el.classList.add('rv');el.style.setProperty('--rvd',Math.min(i%8,7)*60+'ms');io.observe(el);
+    });
+  }
+  let rvT=0;new MutationObserver(()=>{cancelAnimationFrame(rvT);rvT=requestAnimationFrame(reveal)}).observe(app,{childList:true,subtree:true});
+  addEventListener('hashchange',()=>setTimeout(reveal,60));
+  reveal();
+  root.classList.toggle('big',big());
+  addEventListener('resize',()=>root.classList.toggle('big',big()));
+})();
 
 /* --------- تلميح أول زيارة --------- */
 const ONBOARD_KEY='onboard-seen-v1';
