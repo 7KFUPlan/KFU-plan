@@ -576,6 +576,65 @@ html[data-mode=dark] .lang-tg,html[data-mode=dark] .mode-tg{background:rgba(20,2
 html[data-mode=dark] .onboard-ov{background:rgba(0,0,0,.6)}
 html[data-mode=dark] .pick-card,html[data-mode=dark] .onboard-card{border:1px solid var(--line)}
 }
+
+/* ===== أيقونات خطية بدل الإيموجي ===== */
+.uic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.feats .fi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent)}
+.feats .fi .uic{width:21px;height:21px}
+.howto summary{display:flex;align-items:center;gap:7px}
+.howto-plat b{display:flex;align-items:center;gap:7px}
+.warn{display:flex;gap:10px;align-items:flex-start}
+.warn .uic{margin-top:.3em;color:#e0a63a}
+.gpa-card h3 .uic{color:var(--acc);width:22px;height:22px}
+.gpa-card h3:has(.uic)::before{display:none}
+.tg-plan h4{display:flex;align-items:center;gap:8px}
+.g-pin .uic{width:17px;height:17px;color:var(--muted)}
+.grad,.reset,.share-btn{align-items:center;gap:8px}
+.reset,.share-btn{display:inline-flex}
+.summary.done .grad{display:inline-flex}
+.avail li span{display:flex;align-items:center;gap:10px}
+.av-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:var(--ic);background:color-mix(in srgb,var(--ic) 16%,transparent)}
+.av-ic svg{width:17px;height:17px}
+.fd,.mst i{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.d-done{background:#2fbf71}.d-open{background:#e9b949;box-shadow:0 0 0 3px rgba(233,185,73,.18)}.d-lock{background:#6d7688}
+.mst{display:inline-flex;align-items:center;gap:6px}.mst .d-lock{margin-inline-start:8px}
+/* ===== شريط التبويبات — مقسّم مثل التصميم ===== */
+.tabs{padding:10px 0}
+.tabs-in{display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border-radius:18px;background:var(--tint);border:1px solid var(--line);overflow:visible}
+.tab{justify-content:center;padding:10px 6px!important;border:0!important;border-radius:13px;font-size:.95rem;color:var(--muted);transition:background .2s,color .2s}
+.tab.on{background:var(--acc);color:#fff;box-shadow:0 6px 16px -8px var(--acc)}
+html[data-mode=dark] .tabs-in{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+html[data-mode=dark] .tab.on{background:#fff;color:#0b0e15;box-shadow:0 6px 18px -8px rgba(255,255,255,.35)}
+/* ===== الخطة الشجرية والجدول: الشكل الكلاسيكي ===== */
+html[data-mode] body .tnode::before{display:none!important}
+html[data-mode] body .course.done::after{display:none!important}
+html[data-mode] body .tree-card{background-image:none!important}
+html[data-mode] body svg.links .e.out{animation:none!important;stroke-dasharray:none!important;filter:none!important}
+html[data-mode] body svg.links .e.in{filter:none!important}
+/* A: كلاسيك — نفس الشكل القديم بألوان داكنة */
+html[data-mode=dark] body .tree-card{background:#0d1119!important;border-color:#1c2230!important}
+html[data-mode=dark] body .thead{background:#131926!important;border-color:#232a3a!important}
+html[data-mode=dark] body .tnode{background:#151b27!important;border:1.5px solid #252d3d!important;border-radius:14px!important;box-shadow:0 2px 6px -4px rgba(0,0,0,.6)!important;color:#e9ecf2!important}
+html[data-mode=dark] body .tnode .tcode{background:#232b3b!important;color:#cdd5e4!important}
+html[data-mode=dark] body .tnode.st-done{background:#10281b!important;border-color:#2f9e66!important}
+html[data-mode=dark] body .tnode.st-open{background:#151b27!important;border-color:#2f9e66!important;box-shadow:0 0 0 3px rgba(31,164,99,.15)!important}
+html[data-mode=dark] body .tnode.st-lock{background:#0f131b!important;color:#6d7688!important;border-style:solid!important}
+html[data-mode=dark] body .tnode.sel{background:#3b5bdb!important;border-color:#3b5bdb!important;color:#fff!important;box-shadow:0 10px 22px -10px #3b5bdb!important}
+html[data-mode=dark] body .tnode.sel .tcode{background:rgba(255,255,255,.2)!important;color:#fff!important}
+html[data-mode=dark] body .tnode.sel .tcr{color:#dbe3ff!important}
+html[data-mode=dark] body .tnode.dep{background:#3a4252!important;border-color:#5a6478!important;color:#fff!important}
+html[data-mode=dark] body .tnode.pre{background:#141c36!important;border:1.5px dashed #6d8cff!important}
+html[data-mode=dark] body svg.links .e{stroke:#3a4252!important}
+html[data-mode=dark] body svg.links .e.out,html[data-mode=dark] body svg.links .e.in{stroke:#6d8cff!important}
+html[data-mode=dark] body #ahn path{fill:#6d8cff!important}
+html[data-mode] body .lvltable{background:#1c2230!important;gap:1px!important;border-radius:16px!important;overflow:hidden!important;border:1px solid #1c2230!important}
+html[data-mode] body .lvlrow,html[data-mode] body .lvlcells{gap:1px!important;background:#1c2230!important}
+html[data-mode] body .lvl-label{border-radius:0!important;background:#2c4f73!important;color:#fff!important;border:0!important}
+html[data-mode] body .sem-all{background:rgba(255,255,255,.15)!important;color:#fff!important}
+html[data-mode] body .course{border-radius:0!important;background:#7c2b30!important;color:#fff!important;box-shadow:none!important}
+html[data-mode] body .course.done{background:#3f6b45!important}
+html[data-mode] body .key i.k-todo{background:#7c2b30!important;border-color:#7c2b30!important}
+html[data-mode] body .key i.k-done{background:#3f6b45!important;border-color:#3f6b45!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <!-- Google Analytics -->
@@ -2839,6 +2898,33 @@ const ICON_PATHS={
 function iconSVG(id){
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[id]||''}</svg>`;
 }
+const UI_ICONS={
+  check:'<path d="M20 6L9 17l-5-5"/>',
+  tree:'<circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2V12M12 12H5v4.8M12 12h7v4.8"/>',
+  unlock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  save:'<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3M8 21v-6h8v6"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-1.2-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+  phone:'<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  calc:'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  install:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>',
+  link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+  share:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/>',
+  warn:'<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h14"/>',
+  apple:'<path d="M16 3c-1.3.1-2.8 1-3.3 2.4 1.4.1 2.8-.8 3.3-2.4z"/><path d="M12 7.5c-1-.6-2-.9-3-.9-2.6 0-4.5 2.2-4.5 5.4 0 3.7 2.5 8.5 4.6 8.5 1 0 1.8-.6 2.9-.6s1.8.6 2.9.6c1.6 0 3.3-2.8 4-5-1.9-.8-2.8-2.4-2.8-4.2 0-1.6.8-2.9 2.1-3.7-.8-1.1-2-1.6-3.3-1.6-1 0-2 .3-2.9.9z"/>',
+  android:'<path d="M5 10a7 7 0 0 1 14 0v8H5z"/><path d="M7 4l1.5 2.5M17 4l-1.5 2.5M9.5 13h.01M14.5 13h.01"/>',
+  reset:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+};
+function uiIcon(n,cls){
+  return `<svg class="uic${cls?' '+cls:''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI_ICONS[n]||''}</svg>`;
+}
+/* يشيل الإيموجي من النصوص — الشكل صار بأيقونات خطية */
+function noEmo(x){ return String(x).replace(/(?:[☀-➿⭐⬆←-⇿]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF])️?\s*/g,'').trim(); }
+function tn(k){ return noEmo(t(k)); }
 function gearPath(cx,cy,r,n,d){
   const s=Math.PI*2/n,ri=r-d,P=[];
   for(let k=0;k<n;k++){const a=k*s;
@@ -2948,23 +3034,23 @@ function tick(){
 /* --------- عن الموقع + التذييل --------- */
 function aboutHTML(){
   return `<div class="card about">
-    <h2>${t('عن الموقع ⭐️')}</h2>
+    <h2>${tn('عن الموقع ⭐️')}</h2>
     <p>${t('موقع غير رسمي يساعد طلاب وطالبات الهندسة في جامعة الملك فيصل على متابعة خطتهم الدراسية ومعرفة كم بقي لهم على التخرج.')}</p>
     <h3>${t('المميزات')}</h3>
     <ul class="feats">
-      <li><span class="fi">✅</span><div><b>${t('عدد الساعات وإكمال الجدول')}</b>${t('الخطة أول شي كلها حمرا، وأي مادة تخلّصها بس اضغط عليها تصير خضرا، وساعات التخرج الباقية تنقص لحالها.')}</div></li>
-      <li><span class="fi">🌳</span><div><b>${t('الخطة الشجرية بالأسهم')}</b>${t('اضغط على أي مادة وشوف شنو تفتح لك بعدها، وشنو لازم تاخذه قبلها، مع أسهم توضّح لك المسار كامل.')}</div></li>
-      <li><span class="fi">🔓</span><div><b>${t('المتاحة والمقفلة')}</b>${t('يبين لك أي المواد فتحت لك أول ما خلّصت متطلباتها، وأيها لسا مقفلة وناقصك شنو فيها.')}</div></li>
-      <li><span class="fi">💾</span><div><b>${t('حفظ تلقائي')}</b>${t('كل شي تسجله يحفظ لحاله بجهازك، ولو رجعت الموقع بعدين تلقى كل شي زي ما تركته بالضبط.')}</div></li>
-      <li><span class="fi">🎨</span><div><b>${t('لكل تخصص لونه')}</b>${t('كل قسم له لون خاص فيه عشان تميّزه وأنت داخل الموقع بسهولة.')}</div></li>
-      <li><span class="fi">📱</span><div><b>${t('يشتغل على الجوال والحاسب')}</b>${t('ما تحتاج تسجل دخول ولا تحمّل تطبيق، افتحه وشغّل على طول.')}</div></li>
-      <li><span class="fi">🧮</span><div><b>${t('احسب معدلك')}</b>${t('في الموقع حاسبة تحسبلك معدلك الفصلي والتراكمي على طول، بس تحط ساعاتك وتقديراتك.')}</div></li>
-      <li><span class="fi">🎯</span><div><b>${t('🎯 تبي توصل معدل معين؟')}</b>${t('عطنا معدلك وساعاتك الحالية، والمعدل اللي تطمح له، ونقولك بالضبط كم لازم يكون معدلك بالساعات الجايه عشان توصله.')}</div></li>
-      <li><span class="fi">📲</span><div><b>${t('ثبّته كتطبيق')}</b>${t('تقدر تضيف الموقع على الشاشة الرئيسية بجوالك ويفتحلك مثل تطبيق حقيقي، بدون ما تحمّل شي من المتجر.')}
+      <li><span class="fi">${uiIcon('check')}</span><div><b>${t('عدد الساعات وإكمال الجدول')}</b>${t('الخطة أول شي كلها حمرا، وأي مادة تخلّصها بس اضغط عليها تصير خضرا، وساعات التخرج الباقية تنقص لحالها.')}</div></li>
+      <li><span class="fi">${uiIcon('tree')}</span><div><b>${t('الخطة الشجرية بالأسهم')}</b>${t('اضغط على أي مادة وشوف شنو تفتح لك بعدها، وشنو لازم تاخذه قبلها، مع أسهم توضّح لك المسار كامل.')}</div></li>
+      <li><span class="fi">${uiIcon('unlock')}</span><div><b>${t('المتاحة والمقفلة')}</b>${t('يبين لك أي المواد فتحت لك أول ما خلّصت متطلباتها، وأيها لسا مقفلة وناقصك شنو فيها.')}</div></li>
+      <li><span class="fi">${uiIcon('save')}</span><div><b>${t('حفظ تلقائي')}</b>${t('كل شي تسجله يحفظ لحاله بجهازك، ولو رجعت الموقع بعدين تلقى كل شي زي ما تركته بالضبط.')}</div></li>
+      <li><span class="fi">${uiIcon('palette')}</span><div><b>${t('لكل تخصص لونه')}</b>${t('كل قسم له لون خاص فيه عشان تميّزه وأنت داخل الموقع بسهولة.')}</div></li>
+      <li><span class="fi">${uiIcon('phone')}</span><div><b>${t('يشتغل على الجوال والحاسب')}</b>${t('ما تحتاج تسجل دخول ولا تحمّل تطبيق، افتحه وشغّل على طول.')}</div></li>
+      <li><span class="fi">${uiIcon('calc')}</span><div><b>${t('احسب معدلك')}</b>${t('في الموقع حاسبة تحسبلك معدلك الفصلي والتراكمي على طول، بس تحط ساعاتك وتقديراتك.')}</div></li>
+      <li><span class="fi">${uiIcon('target')}</span><div><b>${tn('🎯 تبي توصل معدل معين؟')}</b>${t('عطنا معدلك وساعاتك الحالية، والمعدل اللي تطمح له، ونقولك بالضبط كم لازم يكون معدلك بالساعات الجايه عشان توصله.')}</div></li>
+      <li><span class="fi">${uiIcon('install')}</span><div><b>${t('ثبّته كتطبيق')}</b>${t('تقدر تضيف الموقع على الشاشة الرئيسية بجوالك ويفتحلك مثل تطبيق حقيقي، بدون ما تحمّل شي من المتجر.')}
         <details class="howto">
-          <summary>${t('📖 طريقة التثبيت خطوة بخطوة')}</summary>
+          <summary>${uiIcon('book')}${tn('📖 طريقة التثبيت خطوة بخطوة')}</summary>
           <div class="howto-plat">
-            <b>📱 ${t('آيفون (Safari)')}</b>
+            <b>${uiIcon('apple')}${t('آيفون (Safari)')}</b>
             <ol>
               <li>${t('افتح الموقع من متصفح Safari (لازم يكون Safari بالضبط، مو أي متصفح ثاني).')}</li>
               <li>${t('اضغط زر المشاركة (مربع وفوقه سهم) بالأسفل.')}</li>
@@ -2973,7 +3059,7 @@ function aboutHTML(){
             </ol>
           </div>
           <div class="howto-plat">
-            <b>🤖 ${t('أندرويد (Chrome)')}</b>
+            <b>${uiIcon('android')}${t('أندرويد (Chrome)')}</b>
             <ol>
               <li>${t('افتح الموقع من متصفح Chrome.')}</li>
               <li>${t('اضغط أيقونة الثلاث نقاط فوق يمين المتصفح.')}</li>
@@ -2983,14 +3069,14 @@ function aboutHTML(){
           </div>
         </details>
       </div></li>
-      <li><span class="fi">🖼️</span><div><b>${t('معاينة حلوة للرابط')}</b>${t('لما ترسل رابط الموقع بتيليجرام أو واتساب، يطلع بصورة وعنوان ووصف بدل ما يطلع رابط عادي.')}</div></li>
-      <li><span class="fi">🖨️</span><div><b>${t('شارك أو اطبع تقدمك')}</b>${t('زر بسيط يصدّرلك أو يطبعلك ملخص ملون لتقدمك في خطتك، تقدر ترسله أو تطبعه.')}</div></li>
+      <li><span class="fi">${uiIcon('link')}</span><div><b>${t('معاينة حلوة للرابط')}</b>${t('لما ترسل رابط الموقع بتيليجرام أو واتساب، يطلع بصورة وعنوان ووصف بدل ما يطلع رابط عادي.')}</div></li>
+      <li><span class="fi">${uiIcon('share')}</span><div><b>${t('شارك أو اطبع تقدمك')}</b>${t('زر بسيط يصدّرلك أو يطبعلك ملخص ملون لتقدمك في خطتك، تقدر ترسله أو تطبعه.')}</div></li>
     </ul>
     <h3>${t('التخصصات')}</h3>
     <ul class="avail">
-      ${MAJORS.map(m=>`<li><span>${m.icon} ${mTitle(m)}</span><small class="${m.ready?'':'soon'}">${m.ready?m.total+' '+hrsWord():t('قريباً')}</small></li>`).join('')}
+      ${MAJORS.map(m=>`<li><span><i class="av-ic" style="--ic:${ACC_DARK[m.id]}">${iconSVG(m.id)}</i>${mTitle(m)}</span><small class="${m.ready?'':'soon'}">${m.ready?m.total+' '+hrsWord():t('قريباً')}</small></li>`).join('')}
     </ul>
-    <div class="warn">⚠️ ${t('هذا موقع غير رسمي، والمتطلبات السابقة مبنية على الخطة المرفقة وقد لا تكون كاملة. للتأكد راجع الخطة الرسمية أو المرشد الأكاديمي.')}</div>
+    <div class="warn">${uiIcon('warn')}<span>${t('هذا موقع غير رسمي، والمتطلبات السابقة مبنية على الخطة المرفقة وقد لا تكون كاملة. للتأكد راجع الخطة الرسمية أو المرشد الأكاديمي.')}</span></div>
   </div>`;
 }
 const TG_CIVIL='https://t.me/PlIl4';
@@ -3020,12 +3106,12 @@ function gpaRowHTML(row,locked){
       <option value="">${t('التقدير')}</option>
       ${GPA_GRADES.map(([v,l])=>`<option value="${v}" ${row.grade===v?'selected':''}>${l}</option>`).join('')}
     </select>
-    ${locked?`<span class="g-pin" title="${LANG==='en'?'First course always stays':'أول مادة دايمًا موجودة'}">📌</span>`:`<button class="g-del" aria-label="${LANG==='en'?'Remove course':'حذف المادة'}">✕</button>`}
+    ${locked?`<span class="g-pin" title="${LANG==='en'?'First course always stays':'أول مادة دايمًا موجودة'}">${uiIcon('lock')}</span>`:`<button class="g-del" aria-label="${LANG==='en'?'Remove course':'حذف المادة'}">✕</button>`}
   </div>`;
 }
 function gpaHTML(){
   return `<div class="card gpa-card">
-    <h2>${t('احسب مُعدلي 🧮')}</h2>
+    <h2>${tn('احسب مُعدلي 🧮')}</h2>
     <p class="lead">${t('سجّل مواد فصلك وحدد تقدير كل مادة، وطلعلك المعدل الفصلي والتراكمي على طول — حسب نظام جامعة الملك فيصل (من 5.00).')}</p>
     <div id="gpaRows" class="gpa-rows"></div>
     <button id="gpaAdd" class="gpa-add" type="button">${t('+ أضف مادة')}</button>
@@ -3040,9 +3126,9 @@ function gpaHTML(){
       <div class="gstat hi"><b id="rSem">0.00</b><span>${t('المعدل الفصلي')}</span></div>
       <div class="gstat hi"><b id="rCum">0.00</b><span>${t('المعدل التراكمي')}</span></div>
     </div>
-    <p class="warn">${t('⚠️ حاسبة تقريبية لمساعدتك فقط، اعتمد دايمًا على بوابة الجامعة للمعدل الرسمي.')}</p>
+    <p class="warn">${uiIcon('warn')}<span>${tn('⚠️ حاسبة تقريبية لمساعدتك فقط، اعتمد دايمًا على بوابة الجامعة للمعدل الرسمي.')}</span></p>
 
-    <h3>${t('🎯 تبي توصل معدل معين؟')}</h3>
+    <h3>${uiIcon('target')}${tn('🎯 تبي توصل معدل معين؟')}</h3>
     <p class="lead">${t('عطنا معدلك وساعاتك الحالية، والمعدل اللي تطمح له، ونطلع لك خطة فصل بفصل توصلك له، وأعلى معدل تقدر توصله لين تتخرج.')}</p>
     <div class="gpa-prev">
       <div class="gpa-field"><label>${t('معدلك التراكمي الحالي')}</label><input id="tgCur" type="number" min="0" max="5" step="0.01" inputmode="decimal" placeholder="${LANG==='en'?'e.g. 3.50':'مثلاً 3.50'}"></div>
@@ -3184,13 +3270,13 @@ function computeTargetGpa(){
   if(cur0>=target){
     $('tgNeed').textContent='—';
     note.classList.add('done');
-    note.textContent=t('ماشاء الله، معدلك خلاص وصل هدفك أو أعلى منه 🎉');
+    note.textContent=tn('ماشاء الله، معدلك خلاص وصل هدفك أو أعلى منه 🎉');
     saveGpaState(); return;
   }
   if(hasRem&&remH===0){
     $('tgNeed').textContent='—';
     note.classList.add('done');
-    note.textContent=t('حسب خطتك ما باقي لك ساعات — معدلك الحالي هو معدل تخرجك 🎓');
+    note.textContent=tn('حسب خطتك ما باقي لك ساعات — معدلك الحالي هو معدل تخرجك 🎓');
     saveGpaState(); return;
   }
 
@@ -3252,7 +3338,7 @@ function computeTargetGpa(){
       ch+=hours[i]; cp+=g*hours[i];
       return `<tr><td>${labels[i]}</td><td>${hours[i]}</td><td><b>${g.toFixed(2)}</b><span class="gl" dir="ltr">${nearestGradeLabel(g)}</span></td><td>${Math.min(5,cp/ch).toFixed(2)}</td></tr>`;
     }).join('');
-    planBox.innerHTML=`<h4>${onPlan?t('📅 المطلوب بكل مستوى'):t('📅 خطتك فصل بفصل')}</h4><table><thead><tr><th>${onPlan?t('المستوى'):t('الفصل')}</th><th>${t('الساعات')}</th><th>${t('المعدل الفصلي المطلوب')}</th><th>${t('تراكمي بعده')}</th></tr></thead><tbody>${rows}</tbody></table>`;
+    planBox.innerHTML=`<h4>${uiIcon('calendar')}${onPlan?tn('📅 المطلوب بكل مستوى'):tn('📅 خطتك فصل بفصل')}</h4><table><thead><tr><th>${onPlan?t('المستوى'):t('الفصل')}</th><th>${t('الساعات')}</th><th>${t('المعدل الفصلي المطلوب')}</th><th>${t('تراكمي بعده')}</th></tr></thead><tbody>${rows}</tbody></table>`;
     planBox.classList.remove('hidden');
   }
   saveGpaState();
@@ -3301,7 +3387,7 @@ function majorCards(mode){
       <a class="mcard" data-m="${m.id}" href="#${m.id}/tree" style="${st}">
         <div class="mtop"><span class="mcode">${CODES[m.id]}</span><span class="mpill">${m.all.length} ${LANG==='en'?'courses':'مادة'}</span></div>
         <div class="mmain"><div class="mic">${iconSVG(m.id)}</div><div><h3>${mTitle(m)}</h3><p>${mSub(m)}</p></div></div>
-        <div class="mfoot"><span>🔓 ${t('متاحة لك')} ${open} · 🔒 ${t('مقفلة')} ${lock}</span><span class="go">‹</span></div>
+        <div class="mfoot"><span class="mst"><i class="d-open"></i>${t('متاحة لك')} ${open}<i class="d-lock"></i>${t('مقفلة')} ${lock}</span><span class="go">‹</span></div>
       </a>`;
     }
     return `
@@ -3332,10 +3418,10 @@ function renderHome(startTab){
     </div></header>
 
     <nav class="tabs"><div class="wrap tabs-in" role="tablist">
-      <button class="tab" role="tab" data-htab="hours">${t('إكمال جدولي وساعاتي')}</button>
-      <button class="tab" role="tab" data-htab="tree">${t('الخطة الشجرية')}</button>
-      <button class="tab" role="tab" data-htab="gpa">${t('احسب مُعدلي 🧮')}</button>
-      <button class="tab" role="tab" data-htab="about">${t('عن الموقع ⭐️')}</button>
+      <button class="tab" role="tab" data-htab="hours">${LANG==='en'?'My plan':'جدولي'}</button>
+      <button class="tab" role="tab" data-htab="tree">${LANG==='en'?'Tree':'الشجرة'}</button>
+      <button class="tab" role="tab" data-htab="gpa">${LANG==='en'?'GPA':'المعدل'}</button>
+      <button class="tab" role="tab" data-htab="about">${LANG==='en'?'About':'عن'}</button>
     </div></nav>
 
     <div class="wrap main">
@@ -3395,10 +3481,10 @@ function renderPlan(m,startTab){
     </div></header>
 
     <nav class="tabs"><div class="wrap tabs-in" role="tablist">
-      <button class="tab" role="tab" data-tab="grad">${t('إكمال جدولي وساعاتي')} <span class="cnt" id="tabRem">0</span></button>
-      <button class="tab" role="tab" data-tab="tree">${t('الخطة الشجرية')} <span class="cnt">${m.all.filter(c=>!c.noTree).length}</span></button>
-      <button class="tab" role="tab" data-tab="gpa">${t('احسب مُعدلي 🧮')}</button>
-      <button class="tab" role="tab" data-tab="about">${t('عن الموقع ⭐️')}</button>
+      <button class="tab" role="tab" data-tab="grad">${LANG==='en'?'My plan':'جدولي'}<span class="cnt" id="tabRem" hidden>0</span></button>
+      <button class="tab" role="tab" data-tab="tree">${LANG==='en'?'Tree':'الشجرة'}</button>
+      <button class="tab" role="tab" data-tab="gpa">${LANG==='en'?'GPA':'المعدل'}</button>
+      <button class="tab" role="tab" data-tab="about">${LANG==='en'?'About':'عن'}</button>
     </div></nav>
 
     <div class="wrap main">
@@ -3419,7 +3505,7 @@ function renderPlan(m,startTab){
               <div class="stat"><b id="cc">0</b><span>${t('مادة منجزة')}</span></div>
               <div class="stat"><b id="pc">0%</b><span>${t('نسبة الإنجاز')}</span></div>
             </div>
-            <div class="grad">${t('🎓 مبروك التخرج!')}</div>
+            <div class="grad">${uiIcon('cap')}${tn('🎓 مبروك التخرج!')}</div>
           </div>
         </div>
 
@@ -3450,16 +3536,16 @@ function renderPlan(m,startTab){
         </div>
         <p class="xnote" id="xnote"></p>
         <div class="actions">
-          <button class="reset" id="reset">${t('↺ إعادة تعيين التقدّم')}</button>
-          <button class="share-btn" id="shareBtn">${t('🖨️ شارك/اطبع تقدمك')}</button>
+          <button class="reset" id="reset">${uiIcon('reset')}${tn('↺ إعادة تعيين التقدّم')}</button>
+          <button class="share-btn" id="shareBtn">${uiIcon('share')}${tn('🖨️ شارك/اطبع تقدمك')}</button>
         </div>
       </section>
 
       <section class="panel" id="p-tree">
         <div class="fchips" id="fchips">
-          <button class="fchip" data-f="done">✅ ${t('منجزة')} <b id="fDone">0</b></button>
-          <button class="fchip" data-f="open">🔓 ${t('متاحة لك')} <b id="fOpen">0</b></button>
-          <button class="fchip" data-f="lock">🔒 ${t('مقفلة')} <b id="fLock">0</b></button>
+          <button class="fchip" data-f="done"><i class="fd d-done"></i>${t('منجزة')} <b id="fDone">0</b></button>
+          <button class="fchip" data-f="open"><i class="fd d-open"></i>${t('متاحة لك')} <b id="fOpen">0</b></button>
+          <button class="fchip" data-f="lock"><i class="fd d-lock"></i>${t('مقفلة')} <b id="fLock">0</b></button>
         </div>
         <div class="card tinfo" id="tinfo"></div>
         <div class="legend">
@@ -3483,7 +3569,7 @@ function renderPlan(m,startTab){
                 </button>`).join('')}
             </div>`).join('')}
         </div></div></div>
-        <p class="note">${t('⚠️ المتطلبات السابقة مبنية على الخطة المرفقة وقد لا تكون كاملة، فراجع الخطة الرسمية للتأكد.')}</p>
+        <p class="note">${tn('⚠️ المتطلبات السابقة مبنية على الخطة المرفقة وقد لا تكون كاملة، فراجع الخطة الرسمية للتأكد.')}</p>
       </section>
 
       <section class="panel" id="p-gpa">${gpaHTML()}</section>
