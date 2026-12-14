@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05070d" id="themeColor">
-<script>try{document.documentElement.setAttribute('data-mode',localStorage.getItem('site-mode')||'dark')}catch(e){document.documentElement.setAttribute('data-mode','dark')}</script>
+<script>document.documentElement.setAttribute('data-mode','dark')</script>
 <title>خطتك في كفو | الخطة الدراسية وحساب المعدل - جامعة الملك فيصل KFU</title>
 <meta name="description" content="خطتك في كفو: تابع الخطة الدراسية والخطة الشجرية واحسب معدلك التراكمي والفصلي في جامعة الملك فيصل (KFU) - كلية الهندسة: مدني، كهربائية، ميكانيكية، كيميائية، طبية حيوية.">
 <meta name="keywords" content="KFU, جامعة الملك فيصل, جامعة فيصل, كفو, خطتك في كفو, الخطة الدراسية, الخطة الشجرية, احسب معدلي, حساب المعدل, حساب المعدل التراكمي, حاسبة المعدل, معدل جامعة الملك فيصل, كلية الهندسة, هندسة مدنية, هندسة كهربائية, هندسة ميكانيكية, هندسة كيميائية, هندسة طبية حيوية, King Faisal University, KFU study plan, GPA calculator">
@@ -32,7 +32,7 @@
 <link rel="icon" href="https://7kfuplan.github.io/KFU-plan/icon-192.png" sizes="192x192" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f8f4; --card:#fff; --line:#e2e5dc; --ink:#1f2a24; --muted:#6b756d;
@@ -635,6 +635,65 @@ html[data-mode] body .course{border-radius:0!important;background:#7c2b30!import
 html[data-mode] body .course.done{background:#3f6b45!important}
 html[data-mode] body .key i.k-todo{background:#7c2b30!important;border-color:#7c2b30!important}
 html[data-mode] body .key i.k-done{background:#3f6b45!important;border-color:#3f6b45!important}
+
+/* ===== بطاقات الهيدر (معدل + ساعات + تقدّم) ===== */
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;position:relative;z-index:2}
+.hcard{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px 12px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px -24px #000;color:#fff;text-decoration:none;overflow:hidden;min-height:104px}
+.hcard::after{content:"";position:absolute;inset:auto -30% -60% auto;width:120px;height:120px;border-radius:50%;background:var(--acc);opacity:.08;filter:blur(30px)}
+.hlab{font-size:.78rem;color:rgba(255,255,255,.62);font-weight:500}
+.hv{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:1.85rem;font-weight:700;line-height:1.1;letter-spacing:-.5px;display:flex;align-items:baseline;gap:6px}
+.hv small{font-family:var(--font);font-size:.75rem;font-weight:500;color:rgba(255,255,255,.6)}
+.hcta{font-family:var(--font);font-size:.95rem;font-weight:700;color:var(--acc)}
+.spark{width:100%;height:30px;margin-top:auto;overflow:visible}
+.spark path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 4px var(--acc));vector-effect:non-scaling-stroke}
+.gcard.demo .spark{opacity:.35}
+.hmini{margin-top:auto;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.hmini i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 40%,#fff));border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hprog{margin:12px 0 4px;padding:14px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);position:relative;z-index:2}
+.hp-top{display:flex;justify-content:space-between;font-size:.86rem;color:rgba(255,255,255,.8);font-weight:600}
+.hp-n{font-family:"IBM Plex Mono",ui-monospace,monospace;color:rgba(255,255,255,.6);direction:ltr}
+.hp-n b{color:#fff}
+.hp-bar{margin-top:10px;height:9px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.hp-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 55%,transparent),var(--acc));box-shadow:0 0 14px var(--acc);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.hp-ticks{display:flex;justify-content:space-between;margin-top:6px;font-size:.62rem;color:rgba(255,255,255,.3);font-family:"IBM Plex Mono",monospace}
+@media(min-width:900px){.hstats,.hprog{max-width:640px}}
+/* ===== عدّاد المعدل ===== */
+.gpa-result .gauge{grid-column:1/-1;position:relative;padding:18px 10px 8px;border-radius:24px;background:radial-gradient(120% 90% at 50% 100%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09)}
+.gauge svg{display:block;width:100%;max-width:340px;margin:0 auto;overflow:visible}
+.g-track,.g-arc{fill:none;stroke-width:14;stroke-linecap:round}
+.g-track{stroke:rgba(255,255,255,.07)}
+.g-arc{stroke:url(#gGrad);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,210,63,.45))}
+.gauge text{fill:rgba(255,255,255,.35);font-size:9px;text-anchor:middle;font-family:"IBM Plex Mono",monospace}
+.g-mid{position:absolute;left:0;right:0;bottom:16px;text-align:center}
+.g-mid b{display:block;font-family:"IBM Plex Mono",monospace;font-size:2.6rem;font-weight:700;line-height:1;color:#fff;text-shadow:0 0 24px color-mix(in srgb,var(--acc) 60%,transparent)}
+.g-mid span{font-size:.8rem;color:var(--muted)}
+.g-mid em{display:table;margin:6px auto 0;font-style:normal;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+html[data-mode=dark] .gstat{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09)}
+html[data-mode=dark] .gstat b{font-family:"IBM Plex Mono",monospace;color:#fff}
+html[data-mode=dark] .gstat.hi{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 22%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+html[data-mode=dark] .gstat.hi b{color:var(--acc)}
+html[data-mode=dark] .gstat.hi span{color:rgba(255,255,255,.7)}
+/* ===== شرح الشجرة + الفلاتر ===== */
+.fchips{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
+.fchip{display:grid!important;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:6px;row-gap:4px;padding:12px 6px 10px!important;font-size:.82rem!important;border-radius:18px!important;white-space:nowrap}
+.fchip b{grid-column:1/-1;grid-row:1;justify-self:center;background:none!important;padding:0!important;font-family:"IBM Plex Mono",monospace;font-size:1.5rem!important;font-weight:700;color:#fff!important;line-height:1}
+.fchip[data-f=done] b{color:#3ddc97!important}.fchip[data-f=open] b{color:#e9b949!important}.fchip[data-f=lock] b{color:#9aa3b5!important}
+html[data-mode=dark] .fchip{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015))!important;border:1px solid rgba(255,255,255,.09)!important}
+html[data-mode=dark] .fchip.on{border-color:var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.tip2{display:flex;gap:12px;align-items:flex-start}
+.tip2 p{color:var(--muted);line-height:1.9;font-size:.95rem;margin:0}
+.tp-ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 28%,transparent)}
+.tp-ic .uic{width:22px;height:22px}
+.c-sel{color:#7c9bff}.c-dep{color:#a3adbf}
+.tp-keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tp-keys span{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted);padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.tp-keys i,.tstat i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tstat{display:inline-flex!important;align-items:center;gap:7px}
+html[data-mode=dark] .tstat{background:rgba(255,255,255,.05)!important;color:#e9ecf2!important;border:1px solid rgba(255,255,255,.08)}
+html[data-mode] body .lg-sel{background:#3b5bdb!important;border-color:#3b5bdb!important}
+html[data-mode] body .lg-dep{background:#3a4252!important;border-color:#5a6478!important}
+html[data-mode] body .lg-pre{background:#141c36!important;border:1.5px dashed #6d8cff!important}
+.mode-tg{display:none!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <!-- Google Analytics -->
@@ -2835,8 +2894,7 @@ const T={
 };
 function t(s){ return LANG==='en' ? (T[s]||s) : s; }
 function langToggleHTML(){
-  return `<button class="lang-tg" id="langTg" type="button" aria-label="Switch language">${LANG==='ar'?'EN':'ع'}</button>
-    <button class="mode-tg" id="modeTg" type="button" aria-label="${MODE==='dark'?(LANG==='en'?'Light mode':'الوضع الفاتح'):(LANG==='en'?'Dark mode':'الوضع الداكن')}">${MODE==='dark'?'☀️':'🌙'}</button>`;
+  return `<button class="lang-tg" id="langTg" type="button" aria-label="Switch language">${LANG==='ar'?'EN':'ع'}</button>`;
 }
 function setLang(l){
   if(l===LANG)return;
@@ -2849,7 +2907,6 @@ function setLang(l){
 }
 function wireLangBtn(){
   const b=$('langTg'); if(b) b.addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar'));
-  const md=$('modeTg'); if(md) md.addEventListener('click',()=>setMode(MODE==='dark'?'light':'dark'));
 }
 
 const YEARS_AR=['السنة الأولى','السنة الثانية','السنة الثالثة','السنة الرابعة'];
@@ -2874,11 +2931,11 @@ function applyTheme(id){
 }
 
 /* --------- الوضع الداكن/الفاتح --------- */
-let MODE='dark';
-try{ MODE=localStorage.getItem('site-mode')||'dark' }catch(e){}
+const MODE='dark';
+try{ localStorage.removeItem('site-mode') }catch(e){}
 document.documentElement.setAttribute('data-mode',MODE);
 function setMode(md){
-  MODE=md;
+  return;
   try{localStorage.setItem('site-mode',md)}catch(e){}
   document.documentElement.setAttribute('data-mode',md);
   app.dataset.page=''; app.dataset.major='';
@@ -3121,6 +3178,7 @@ function gpaHTML(){
     </div>
     <button id="gpaCalc" class="gpa-calc-btn" type="button">${t('احسب المعدل')}</button>
     <div id="gpaResult" class="gpa-result hidden">
+      <div class="gauge"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="gGrad" x1="0" x2="1"><stop offset="0" stop-color="#ff5d6c"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#3ddc97"/></linearGradient></defs><path class="g-track" d="M20 105 A80 80 0 0 1 180 105"/><path class="g-arc" id="gArc" d="M20 105 A80 80 0 0 1 180 105" style="stroke-dasharray:${GAUGE_L};stroke-dashoffset:${GAUGE_L}"/>${[0,1,2,3,4,5].map(k=>{const a=Math.PI*(1-k/5);return `<text x="${(100+97*Math.cos(a)).toFixed(1)}" y="${(108-97*Math.sin(a)).toFixed(1)}">${k}</text>`}).join('')}</svg><div class="g-mid"><b id="gVal">0.00</b><span>${t('المعدل التراكمي')}</span><em id="gGrade"></em></div></div>
       <div class="gstat"><b id="rHours">0</b><span>${t('ساعات الفصل')}</span></div>
       <div class="gstat"><b id="rPoints">0</b><span>${t('نقاط الفصل')}</span></div>
       <div class="gstat hi"><b id="rSem">0.00</b><span>${t('المعدل الفصلي')}</span></div>
@@ -3147,6 +3205,12 @@ function gpaHTML(){
   </div>`;
 }
 const GPA_KEY='gpa-calc-v1';
+const GAUGE_L=Math.PI*80;
+function gpaRating(v){
+  const ar=[[4.5,'ممتاز مرتفع'],[4.0,'ممتاز'],[3.5,'جيد جداً مرتفع'],[3.0,'جيد جداً'],[2.5,'جيد مرتفع'],[2.0,'جيد'],[0,'مقبول']];
+  const en=[[4.5,'Excellent+'],[4.0,'Excellent'],[3.5,'Very good+'],[3.0,'Very good'],[2.5,'Good+'],[2.0,'Good'],[0,'Pass']];
+  return ((LANG==='en'?en:ar).find(([k])=>v>=k)||['',''])[1];
+}
 function loadGpaState(){
   try{ return JSON.parse((localStorage.getItem(GPA_KEY)||'null').replace(/:"E"/g,':"F"')) || null }catch(e){ return null }
 }
@@ -3190,6 +3254,19 @@ function initGpa(){
   ['tgCur','tgCurH','tgTarget','tgHours','tgRemH'].forEach(id=>$(id).addEventListener('input',saveGpaState));
   $('tgCalc').addEventListener('click',computeTargetGpa);
 }
+function gpaHist(){ try{return JSON.parse(localStorage.getItem('gpa-hist-v1')||'[]')}catch(e){return []} }
+function refreshHeroGpa(){
+  const el=$('hGpa'); if(!el)return;
+  const h=gpaHist(), v=h.length?h[h.length-1]:null;
+  el.innerHTML=v==null?`<span class="hcta">${LANG==='en'?'Calculate it':'احسبه الحين'} ‹</span>`:v.toFixed(2);
+  const pts=h.length>1?h.slice(-7):[3.2,3.6,3.4,3.9,3.7,4.1,4.0];
+  const lo=Math.min(...pts)-.15,hi=Math.max(...pts)+.15;
+  const P=pts.map((y,i)=>[i*120/(pts.length-1),31-(y-lo)/(hi-lo||1)*28]);
+  let d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+  for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],cx=(x0+x1)/2;d+=` C${cx.toFixed(1)} ${y0.toFixed(1)} ${cx.toFixed(1)} ${y1.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
+  $('hSpark').setAttribute('d',d);
+  $('hGpaCard').classList.toggle('demo',h.length<2);
+}
 function computeGpa(){
   let hours=0, points=0;
   document.querySelectorAll('#gpaRows .gpa-row').forEach(r=>{
@@ -3204,6 +3281,9 @@ function computeGpa(){
   $('rPoints').textContent=points.toFixed(2).replace(/\\.00$/,'');
   $('rSem').textContent=semGpa.toFixed(2);
   $('rCum').textContent=cumGpa.toFixed(2);
+  const gv=$('gVal'); if(gv){gv.textContent=cumGpa.toFixed(2);$('gArc').style.strokeDashoffset=GAUGE_L*(1-Math.min(cumGpa,5)/5);$('gGrade').textContent=gpaRating(cumGpa);}
+  if(totH){try{const h=gpaHist(),v=+cumGpa.toFixed(2);if(h[h.length-1]!==v){h.push(v);localStorage.setItem('gpa-hist-v1',JSON.stringify(h.slice(-12)))}}catch(e){}}
+  refreshHeroGpa();
   $('gpaResult').classList.remove('hidden');
   saveGpaState();
 }
@@ -3478,6 +3558,15 @@ function renderPlan(m,startTab){
         </div>
         <div class="hero-side"><div class="hero-ghost" aria-hidden="true">${GHOST[m.id]||''}</div><div class="hero-art" aria-hidden="true">${artSVG(m.id,m.total)}</div></div>
       </div>
+      <div class="hstats">
+        <div class="hcard"><span class="hlab">${LANG==='en'?'Left for you':'باقي لك'}</span><b class="hv"><span id="hRem">0</span><small>${LANG==='en'?'hrs':'ساعة'}</small></b><div class="hmini"><i id="hMini"></i></div></div>
+        <a class="hcard gcard" href="#${m.id}/gpa" id="hGpaCard"><span class="hlab">${LANG==='en'?'Cumulative GPA':'المعدل التراكمي'}</span><b class="hv" id="hGpa">—</b><svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><path id="hSpark" d=""/></svg></a>
+      </div>
+      <div class="hprog">
+        <div class="hp-top"><span>${LANG==='en'?'Your progress':'تقدّمك في الخطة'}</span><span class="hp-n"><b id="hDone">0</b> / ${m.total}</span></div>
+        <div class="hp-bar"><i id="hBar"></i></div>
+        <div class="hp-ticks">${Array.from({length:8},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
+      </div>
     </div></header>
 
     <nav class="tabs"><div class="wrap tabs-in" role="tablist">
@@ -3645,8 +3734,9 @@ function refresh(initial){
   $('cc').textContent=m.all.filter(c=>state.has(c.id)).length+'/'+m.all.length;
   $('pc').textContent=pct+'%';
   $('tabRem').textContent=rem;
-  $('heroPill').textContent=rem===0&&m.total>0?t('🎓 خلّصت كل ساعات التخرج'):(LANG==='en'?`${rem} hrs left to graduate`:`متبقي ${rem} ساعة للتخرج`);
+  $('heroPill').textContent=rem===0&&m.total>0?tn('🎓 خلّصت كل ساعات التخرج'):(LANG==='en'?`${rem} hrs left to graduate`:`متبقي ${rem} ساعة للتخرج`);
   countTo($('rem'),rem,initial);
+  if($('hRem')){countTo($('hRem'),rem,initial);$('hDone').textContent=d;const pp=m.total?d/m.total*100:0;$('hBar').style.width=pp+'%';$('hMini').style.width=(100-pp)+'%';refreshHeroGpa();}
   $('summary').classList.toggle('done',rem===0&&m.total>0);
 }
 /* ---- المواد الإضافية ---- */
@@ -3803,20 +3893,20 @@ function drawLinks(){
 function infoHTML(){
   const m=cur;
   if(sel===null)return LANG==='en'
-    ? `<p class="tip">👆 Tap any course and it turns <b style="color:var(--navy)">navy</b>, and the courses it unlocks turn <b style="color:#5b6472">grey</b> with arrows connecting them.<br>🔓 Open now · 🔒 Locked until you finish its prerequisites · ✅ Done</p>`
-    : `<p class="tip">👆 اضغط على أي مادة وتصير <b style="color:var(--navy)">كحلية</b>، والمواد اللي تفتحها تصير <b style="color:#5b6472">رصاصية</b> مع أسهم توصّل بينها.<br>🔓 متاحة لك الحين · 🔒 مقفلة لين تخلّص متطلباتها · ✅ منجزة</p>`;
+    ? `<div class="tip2"><span class="tp-ic">${uiIcon('tree')}</span><p>Tap any course and it turns <b class="c-sel">blue</b>, and the courses it unlocks turn <b class="c-dep">grey</b> with arrows connecting them.</p></div><div class="tp-keys"><span><i class="d-open"></i>Open now</span><span><i class="d-lock"></i>Locked</span><span><i class="d-done"></i>Done</span></div>`
+    : `<div class="tip2"><span class="tp-ic">${uiIcon('tree')}</span><p>اضغط على أي مادة وتصير <b class="c-sel">زرقاء</b>، والمواد اللي تفتحها تصير <b class="c-dep">رصاصية</b> مع أسهم توصّل بينها.</p></div><div class="tp-keys"><span><i class="d-open"></i>متاحة لك الحين</span><span><i class="d-lock"></i>مقفلة لين تخلّص متطلباتها</span><span><i class="d-done"></i>منجزة</span></div>`;
   const c=m.all[sel],k=computeStatus(m,state)[sel];
   const chips=(arr,cls)=>arr.map(i=>`<button class="chip ${cls}" data-i="${i}"><span>${state.has(m.all[i].id)?'✓ ':''}${esc(m.all[i].code)}</span>${esc(m.all[i].name)}</button>`).join('');
   const row=(ti,arr,cls,empty)=>`<div class="trow"><h4>${ti}</h4>${arr.length?`<div class="chips">${chips(arr,cls)}</div>`:`<em>${empty}</em>`}</div>`;
   const label=LANG==='en'
-    ? {done:'✅ Done',open:'🔓 Open now',lock:'🔒 Locked — missing prerequisites'}[k]
-    : {done:'✅ منجزة',open:'🔓 متاحة لك الحين',lock:'🔒 مقفلة — ناقصك متطلباتها'}[k];
+    ? {done:'Done',open:'Open now',lock:'Locked — missing prerequisites'}[k]
+    : {done:'منجزة',open:'متاحة لك الحين',lock:'مقفلة — ناقصك متطلباتها'}[k];
   const missing=m.directPre[sel].filter(i=>!state.has(m.all[i].id));
   const depCount=m.dep[sel].length;
-  return `<span class="tstat ${k}">${label}</span>
+  return `<span class="tstat ${k}"><i class="d-${k}"></i>${label}</span>
     <div class="tsel-h"><span class="tcr">${c.cr} ${hrs(c.cr)}</span><b>${esc(c.name)}</b><span class="tcode">${esc(c.code)}</span></div>
-    ${row(LANG==='en'?'Directly unlocks':'تفتح لك مباشرة',m.directDep[sel],'dep',LANG==='en'?"Doesn't unlock anything — end of the chain 🎉":'ما تفتح مواد بعدها — نهاية السلسلة 🎉')}
-    ${depCount>m.directDep[sel].length?(LANG==='en'?`<p class="tip" style="margin:2px 0 0">Indirectly, it unlocks <b style="color:var(--navy)">${depCount}</b> courses total by the end of the plan (shaded grey in the tree).</p>`:`<p class="tip" style="margin:2px 0 0">وبشكل غير مباشر، تفتح لك <b style="color:var(--navy)">${depCount}</b> مادة إجمالاً حتى نهاية الخطة (مظلّلة بالرمادي في الشجرة).</p>`):''}
+    ${row(LANG==='en'?'Directly unlocks':'تفتح لك مباشرة',m.directDep[sel],'dep',LANG==='en'?"Doesn't unlock anything — end of the chain":'ما تفتح مواد بعدها — نهاية السلسلة')}
+    ${depCount>m.directDep[sel].length?(LANG==='en'?`<p class="tip" style="margin:2px 0 0">Indirectly, it unlocks <b class="c-sel">${depCount}</b> courses total by the end of the plan (shaded grey in the tree).</p>`:`<p class="tip" style="margin:2px 0 0">وبشكل غير مباشر، تفتح لك <b class="c-sel">${depCount}</b> مادة إجمالاً حتى نهاية الخطة (مظلّلة بالرمادي في الشجرة).</p>`):''}
     ${m.directPre[sel].length?row(LANG==='en'?'Directly needs first':'تحتاج قبلها مباشرة',m.directPre[sel],'pre',''):''}
     ${k==='lock'&&missing.length?row(LANG==='en'?'Missing':'ناقصك',missing,'pre',''):''}
     ${m.co[sel].length?row(LANG==='en'?'Co-requisite with':'متزامنة مع',m.co[sel],'co',''):''}`;
