@@ -786,6 +786,27 @@ html[dir=rtl] .hr-t small{text-align:right}
   .hh-count b{animation:hhPop 3s ease-in-out infinite}
   @keyframes hhPop{50%{text-shadow:0 0 18px rgba(233,185,73,.6)}}
 }
+/* ===== حاسبة المعدل: أزرار التقديرات ===== */
+.gpa-row.g1{display:block!important;padding:14px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09)}
+.g1-top{display:flex;align-items:center;gap:10px}
+.g1 .g-name{flex:1;min-width:0;background:none!important;border:0!important;border-bottom:1px dashed rgba(255,255,255,.12)!important;border-radius:0!important;padding:4px 2px!important;font-weight:700;font-size:.95rem!important;color:#fff!important}
+.g1 .g-name:focus{outline:none;border-bottom-color:var(--acc)!important}
+.g1-step{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.05);border-radius:13px;padding:3px;direction:ltr}
+.g1-step button{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.07);color:var(--acc);font-weight:700;font-size:1.05rem;display:grid;place-items:center;transition:background .2s,transform .1s}
+.g1-step button:active{transform:scale(.9)}
+.g1-step b{font-family:var(--mono);min-width:18px;text-align:center;font-size:.95rem}
+.g1-step small{font-size:.7rem;color:var(--muted);margin-inline-end:4px}
+.g1 .g-del{width:30px;height:30px;font-size:.8rem}
+.g1-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px;direction:ltr}
+.gchip{font-family:var(--mono);font-size:.8rem;font-weight:700;padding:8px 0;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#aab2c2;transition:all .2s;direction:ltr;unicode-bidi:isolate}
+.gchip:hover{border-color:color-mix(in srgb,var(--g) 60%,transparent);color:var(--g)}
+.gchip.on{background:color-mix(in srgb,var(--g) 22%,transparent);border-color:var(--g);color:var(--g);box-shadow:0 0 14px -4px var(--g)}
+.gA{--g:#3ddc97}.gB{--g:#38bdf8}.gC{--g:#ffd23f}.gD{--g:#ff9f43}.gF{--g:#ff5d6c}
+html[data-mode=dark] .gpa-add{width:100%;padding:12px;border-radius:16px;background:none;border:1.5px dashed color-mix(in srgb,var(--acc) 45%,transparent);color:var(--acc)}
+html[data-mode=dark] .gpa-field input{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015))!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:16px!important;font-family:var(--mono);font-size:1.15rem!important;font-weight:600;color:#fff!important;padding:12px 14px!important}
+html[data-mode=dark] .gpa-field input:focus{outline:none;border-color:var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+html[data-mode=dark] .gpa-calc-btn{border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc));box-shadow:0 14px 30px -14px var(--acc)}
+html[data-mode=dark] .gpa-field input::placeholder{font-family:var(--font);font-size:.9rem;font-weight:400;color:#5d6678}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <!-- Google Analytics -->
@@ -3245,17 +3266,16 @@ const GPA_GRADES=[
 const GPA_POINTS={'A+':5,'A':4.75,'B+':4.5,'B':4,'C+':3.5,'C':3,'D+':2.5,'D':2,'F':1};
 function gpaRowHTML(row,locked){
   row = row || {name:'',hours:'',grade:''};
-  return `<div class="gpa-row${locked?' locked':''}">
-    <input type="text" class="g-name" placeholder="${t('اسم المادة (اختياري)')}" value="${esc(row.name||'')}">
-    <select class="g-hours">
-      <option value="">${t('الساعات')}</option>
-      ${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${+row.hours===n?'selected':''}>${n}</option>`).join('')}
-    </select>
-    <select class="g-grade">
-      <option value="">${t('التقدير')}</option>
-      ${GPA_GRADES.map(([v,l])=>`<option value="${v}" ${row.grade===v?'selected':''}>${l}</option>`).join('')}
-    </select>
-    ${locked?`<span class="g-pin" title="${LANG==='en'?'First course always stays':'أول مادة دايمًا موجودة'}">${uiIcon('lock')}</span>`:`<button class="g-del" aria-label="${LANG==='en'?'Remove course':'حذف المادة'}">✕</button>`}
+  const h=Math.min(6,Math.max(1,+row.hours||3)), g=GPA_POINTS[row.grade]!=null?row.grade:'';
+  const cls=x=>({A:'gA',B:'gB',C:'gC',D:'gD',F:'gF'})[x[0]];
+  return `<div class="gpa-row g1${locked?' locked':''}">
+    <div class="g1-top">
+      <input type="text" class="g-name" placeholder="${t('اسم المادة (اختياري)')}" value="${esc(row.name||'')}">
+      <div class="g1-step" aria-label="${t('الساعات')}"><button type="button" class="g-dec" aria-label="−">−</button><b class="g-hv">${h}</b><small>${LANG==='en'?'hrs':'س'}</small><button type="button" class="g-inc" aria-label="+">+</button></div>
+      ${locked?`<span class="g-pin" title="${LANG==='en'?'First course always stays':'أول مادة دايمًا موجودة'}">${uiIcon('lock')}</span>`:`<button class="g-del" aria-label="${LANG==='en'?'Remove course':'حذف المادة'}">✕</button>`}
+    </div>
+    <input type="hidden" class="g-hours" value="${h}"><input type="hidden" class="g-grade" value="${g}">
+    <div class="g1-chips">${Object.keys(GPA_POINTS).map(k=>`<button type="button" class="gchip ${cls(k)}${k===g?' on':''}" data-g="${k}" title="${GPA_POINTS[k].toFixed(2)}">${k}</button>`).join('')}</div>
   </div>`;
 }
 function gpaHTML(){
@@ -3334,6 +3354,13 @@ function initGpa(){
   box.addEventListener('input',saveGpaState);
   box.addEventListener('change',saveGpaState);
   box.addEventListener('click',e=>{
+    const ch=e.target.closest('.gchip'), st=e.target.closest('.g-inc,.g-dec');
+    if(ch){ const r=ch.closest('.gpa-row'),inp=r.querySelector('.g-grade'),on=ch.classList.contains('on');
+      r.querySelectorAll('.gchip').forEach(x=>x.classList.remove('on'));
+      if(!on){ch.classList.add('on');inp.value=ch.dataset.g;}else inp.value='';
+      saveGpaState(); return; }
+    if(st){ const r=st.closest('.gpa-row'),inp=r.querySelector('.g-hours'),v=Math.min(6,Math.max(1,(+inp.value||3)+(st.classList.contains('g-inc')?1:-1)));
+      inp.value=v; r.querySelector('.g-hv').textContent=v; saveGpaState(); return; }
     if(e.target.classList.contains('g-del')){
       e.target.closest('.gpa-row').remove();
       saveGpaState();
